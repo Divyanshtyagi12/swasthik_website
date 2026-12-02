@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test at a centre</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F5FBF}a:hover{color:#174A94}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #1C2430; overflow: hidden">
+  <header style="flex: none; height: 56px; padding: 0 8px; background: #FFFFFF; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #E3E6EA">
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1C2430"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="font-size: 16px; font-weight: 600">Test details</span>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="height: 150px; border-radius: 16px; background: #E3E6EA; display: flex; align-items: center; justify-content: center; color: #5A6472; font-size: 13px">Centre photo</div>
+
+    <section style="background: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; color: #5A6472">Blood test</span>
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2">Complete Blood Count (CBC)</h1>
+      <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px">
+        <span style="font-size: 24px; font-weight: 700">₹360</span>
+        <span style="font-size: 14px; color: #5A6472; text-decoration: line-through">₹400</span>
+        <span style="padding: 2px 8px; border-radius: 999px; background: #E7F6EC; color: #166534; font-size: 12px; font-weight: 600">10% off</span>
+      </div>
+      <span style="font-size: 13px; color: #5A6472">Takes about 15 minutes · Sample data</span>
+    </section>
+
+    <section style="background: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">MediCare Lab</h2>
+          <span style="font-size: 13px; color: #5A6472">Garh Road, Meerut, Uttar Pradesh 250004</span>
+        </div>
+        <span style="flex: none; padding: 4px 10px; border-radius: 999px; background: #EEF3FB; color: #174A94; font-size: 12px; font-weight: 600; white-space: nowrap">2.2 km away</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #E3E6EA; font-size: 12px">Verified by Swasthik</span>
+        <span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #E3E6EA; font-size: 12px">Home collection</span>
+      </div>
+      <div style="display: flex; gap: 20px; font-size: 14px">
+        <a href="https://www.google.com/maps" style="font-weight: 600; text-decoration: none">Directions</a>
+        <a href="tel:+919876543211" style="font-weight: 600; text-decoration: none">Call centre</a>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">About this test</h2>
+      <div style="height: 10px; border-radius: 5px; background: #E3E6EA; width: 100%"></div>
+      <div style="height: 10px; border-radius: 5px; background: #E3E6EA; width: 92%"></div>
+      <div style="height: 10px; border-radius: 5px; background: #E3E6EA; width: 70%"></div>
+    </section>
+  </main>
+
+  <footer style="flex: none; padding: 12px 16px 16px; background: #FFFFFF; border-top: 1px solid #E3E6EA; display: flex; align-items: center; gap: 14px">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 12px; color: #5A6472">Total</span>
+      <span style="font-size: 18px; font-weight: 700">₹360</span>
+    </div>
+    <a href="Book.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Book now</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F5FBF","options":["#1F5FBF","#0F766E","#6D28D9"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1F5FBF' };
+  }
+}
+</script>
+</body>
+</html>

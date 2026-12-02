@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a slot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F5FBF}a:hover{color:#174A94}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #1C2430; overflow: hidden">
+  <header style="flex: none; height: 56px; padding: 0 8px; background: #FFFFFF; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #E3E6EA">
+    <a href="Centre.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1C2430"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="font-size: 16px; font-weight: 600">Choose a time</span>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 18px">
+    <div style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+      <div style="display: flex; flex-direction: column">
+        <span style="font-size: 15px; font-weight: 600">Complete Blood Count</span>
+        <span style="font-size: 13px; color: #5A6472">MediCare Lab · 15 min</span>
+      </div>
+      <span style="font-size: 16px; font-weight: 700">₹360</span>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Date · December 2026</h2>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{days}}" as="day" hint-placeholder-count="7">
+          <button type="button" onClick="{{day.pick}}" aria-pressed="{{day.pressed}}" style="{{day.style}}">
+            <span style="font-size: 11px; font-weight: 500">{{day.weekday}}</span>
+            <span style="font-size: 17px; font-weight: 700">{{day.date}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Time</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{slots}}" as="slot" hint-placeholder-count="9">
+          <button type="button" onClick="{{slot.pick}}" disabled="{{slot.booked}}" aria-pressed="{{slot.pressed}}" style="{{slot.style}}">{{slot.label}}</button>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #5A6472">Greyed-out times are already booked.</span>
+    </section>
+  </main>
+
+  <footer style="flex: none; padding: 12px 16px 16px; background: #FFFFFF; border-top: 1px solid #E3E6EA; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: #5A6472">{{summary}}</span>
+    <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{request}}" style="min-height: 48px; border: 0; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Request booking</button>
+    </sc-if>
+    <sc-if value="{{notReady}}" hint-placeholder-val="{{ true }}">
+      <button type="button" disabled style="min-height: 48px; border: 0; border-radius: 12px; background: #E3E6EA; color: #5A6472; font: inherit; font-size: 16px; font-weight: 600">Choose a time to continue</button>
+    </sc-if>
+  </footer>
+
+  <sc-if value="{{requested}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(16, 24, 40, 0.45); display: flex; align-items: flex-end">
+      <section role="dialog" aria-label="Booking requested" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+        <div style="width: 52px; height: 52px; border-radius: 26px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; color: #92400E"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">Booking requested</h2>
+        <p style="margin: 0; font-size: 14px; color: #3D4654">MediCare Lab will confirm your appointment shortly. We've emailed you the details.</p>
+        <div style="border-radius: 12px; background: #F4F5F7; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+          <span style="font-weight: 600">Complete Blood Count</span>
+          <span style="color: #3D4654">{{summary}}</span>
+          <span style="align-self: flex-start; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600">Awaiting confirmation</span>
+        </div>
+        <a href="Bookings.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">View my bookings</a>
+        <a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Back to home</a>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F5FBF","options":["#1F5FBF","#0F766E","#6D28D9"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { day: 0, slot: null, requested: false };
+  }
+
+  renderVals() {
+    const accent = this.props.accent ?? '#1F5FBF';
+    const { day, slot, requested } = this.state;
+
+    const weekdays = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+    const days = weekdays.map((weekday, i) => {
+      const on = i === day;
+      return {
+        weekday,
+        date: String(3 + i),
+        pressed: on ? 'true' : 'false',
+        style: 'min-height: 60px; padding: 6px 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit; cursor: pointer; ' +
+          (on ? 'border: 1px solid ' + accent + '; background: ' + accent + '; color: #FFFFFF' : 'border: 1px solid #D5DAE1; background: #FFFFFF; color: #1C2430'),
+        pick: () => this.setState({ day: i, slot: null })
+      };
+    });
+
+    const times = ['7:00 AM', '7:30 AM', '8:00 AM', '8:30 AM', '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '12:00 PM', '4:00 PM', '5:00 PM'];
+    const bookedSet = day % 2 === 0 ? [1, 4, 9] : [0, 6];
+    const slots = times.map((label, i) => {
+      const booked = bookedSet.includes(i);
+      const on = i === slot;
+      return {
+        label,
+        booked,
+        pressed: on ? 'true' : 'false',
+        style: 'min-height: 44px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; ' +
+          (booked
+            ? 'border: 1px dashed #D5DAE1; background: #F4F5F7; color: #8A93A0; text-decoration: line-through; cursor: not-allowed'
+            : on
+              ? 'border: 1px solid ' + accent + '; background: ' + accent + '; color: #FFFFFF; cursor: pointer'
+              : 'border: 1px solid #D5DAE1; background: #FFFFFF; color: #1C2430; cursor: pointer'),
+        pick: () => { if (!booked) this.setState({ slot: i }); }
+      };
+    });
+
+    const ready = slot !== null;
+
+    return {
+      accent,
+      days,
+      slots,
+      ready,
+      notReady: !ready,
+      requested,
+      summary: weekdays[day] + ', ' + (3 + day) + ' Dec 2026' + (ready ? ' · ' + times[slot] : ' · choose a time'),
+      request: () => this.setState({ requested: true })
+    };
+  }
+}
+</script>
+</body>
+</html>
